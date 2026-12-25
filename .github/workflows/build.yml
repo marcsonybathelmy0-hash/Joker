@@ -18,15 +18,15 @@ jobs:
           ls -la
           python3 - << 'PY'
           import re,glob
-          f=glob.glob('**/MainActivity.kt',recursive=True)[0]
-          s=open(f).read().splitlines()
-          for i in range(134,143): print(i+1,s[i])
-          for i,l in enumerate(s):
-           l=re.sub(r'(\b[\w]+\.)textColor\s*=\s*(.+)',r'\1setTextColor(\2)',l)
-           l=re.sub(r'^(\s*)textColor\s*=\s*(.+)',r'\1setTextColor(\2)',l)
-           l=re.sub(r'((?:[\w]+\.)?)[\w]*[Cc]olor\s*=\s*(GradientDrawable)',r'\1background = \2',l)
-           s[i]=l
-          open(f,'w').write('\n'.join(s))
+          for f in glob.glob('**/*.kt',recursive=True):
+           s=open(f).read().splitlines()
+           for i,l in enumerate(s):
+            l=re.sub(r'(\b[\w]+\.)textColor\s*=\s*(.+)',r'\1setTextColor(\2)',l)
+            l=re.sub(r'^(\s*)textColor\s*=\s*(.+)',r'\1setTextColor(\2)',l)
+            l=re.sub(r'^(\s*)background\s*=\s*(.+)$',r'\1setBackground(\2)',l)
+            l=re.sub(r'(\b[\w]+\.)background\s*=\s*(.+)$',r'\1setBackground(\2)',l)
+            s[i]=l
+           open(f,'w').write('\n'.join(s))
           PY
           cd joker-android
           chmod +x gradlew
