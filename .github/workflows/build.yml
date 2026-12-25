@@ -1,3 +1,4 @@
+
 name: Build APK
 on:
   push:
@@ -23,11 +24,9 @@ jobs:
           for i,l in enumerate(s):
            l=re.sub(r'(\b[\w]+\.)textColor\s*=\s*(.+)',r'\1setTextColor(\2)',l)
            l=re.sub(r'^(\s*)textColor\s*=\s*(.+)',r'\1setTextColor(\2)',l)
-           if i==87 and 'GradientDrawable' in l:
-            l=re.sub(r'^(\s*)[\w.]+\s*=',r'\1background =',l)
+           l=re.sub(r'^(\s*)([\w]+\.)?[\w]+\s*=\s*(GradientDrawable)',r'\1\2background = \3',l)
            s[i]=l
           open(f,'w').write('\n'.join(s))
-          print('\n'.join(s[80:95]))
           PY
           cd joker-android
           chmod +x gradlew
